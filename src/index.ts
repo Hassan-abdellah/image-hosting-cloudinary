@@ -42,8 +42,7 @@ app.use(
 app.use("/webhooks/clerk", userRoutes);
 
 // body parser middleware to parse JSON request bodies
-app.use(express.json());
-
+app.use(express.json({ limit: "50mb" }));
 // rate limit
 app.use(limiter);
 
