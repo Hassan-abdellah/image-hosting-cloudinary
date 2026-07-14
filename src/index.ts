@@ -21,11 +21,11 @@ const limiter = rateLimit({
 
 // initialize express app
 const app = express();
-
+const origins = ["http://localhost:5173", "https://imagesh.netlify.app"];
 // cors
 app.use(
   cors({
-    origin: ["http://localhost:5173"], // your frontend origins
+    origin: origins, // your frontend origins
     allowedHeaders: ["Authorization", "Content-Type"],
     credentials: true,
   }),
@@ -33,7 +33,7 @@ app.use(
 // Clerk middleware to handle authentication and user management
 app.use(
   clerkMiddleware({
-    authorizedParties: ["http://localhost:5173"],
+    authorizedParties: origins,
     clockSkewInMs: 120000, // tolerate 60 seconds of clock drift
   }),
 );
